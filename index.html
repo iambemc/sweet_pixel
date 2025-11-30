@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Treats + Party Tech Magic | Two Sisters</title>
+  <meta name="description" content="Homemade sweet treats + magical party tech add-ons (digital invites, QR codes, mini party websites). Crafted by two sisters for birthdays and celebrations." />
+
+  <!-- Tailwind (required) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- QR Code generator (for the tech demo) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root{
+      --ink: #0f172a;
+      --paper: rgba(255,255,255,.72);
+      --paper-strong: rgba(255,255,255,.86);
+      --shadow: 0 18px 50px rgba(15, 23, 42, .10);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+    .brand-title { font-family: 'Cinzel Decorative', serif; }
+
+    .section { padding: 4.75rem 1rem; }
+    @media (min-width: 768px){ .section { padding: 5.5rem 1rem; } }
+
+    .section-title{
+      font-family:'Cinzel Decorative', serif;
+      font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+      text-align:center;
+      color: #0f172a;
+      letter-spacing: .2px;
+    }
+
+    .section-underline{
+      width: 150px;
+      height: 6px;
+      border-radius: 999px;
+      margin: 14px auto 0;
+      background: linear-gradient(90deg, #ffd977, #ff8bd4, #bda6ff);
+      box-shadow: 0 10px 24px rgba(189, 166, 255, 0.24);
+    }
+
+    .pricing-card{
+      border: 2px solid rgba(226,232,240,.9);
+      background: var(--paper);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .pricing-card:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 24px 60px rgba(15,23,42,.12);
+    }
+
+    .glass {
+      background: var(--paper);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226,232,240,.9);
+      box-shadow: var(--shadow);
+    }
+
+    .sparkle-bg{
+      position: fixed;
+      inset: -120px;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(800px 500px at 10% 20%, rgba(255, 217, 119, 0.35), transparent 55%),
+        radial-gradient(900px 520px at 80% 10%, rgba(189, 166, 255, 0.35), transparent 60%),
+        radial-gradient(900px 560px at 70% 80%, rgba(255, 139, 212, 0.25), transparent 60%),
+        radial-gradient(700px 480px at 20% 85%, rgba(34, 211, 238, 0.18), transparent 60%);
+      filter: saturate(1.05);
+    }
+
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: .775rem;
+      padding: .15rem .4rem;
+      border-radius: .45rem;
+      border: 1px solid rgba(148,163,184,.6);
+      background: rgba(255,255,255,.7);
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(-6px);
+    }
+
+    /* Better focus */
+    :focus-visible {
+      outline: 3px solid rgba(139, 92, 246, .45);
+      outline-offset: 2px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-slate-800 bg-gradient-to-br from-amber-50 via-fuchsia-50 to-indigo-50">
+  <div class="sparkle-bg" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="glass mt-4 rounded-2xl px-4 py-3 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-amber-200 via-pink-200 to-indigo-200 grid place-items-center shadow-sm border border-white/60">
+            <span class="text-lg" aria-hidden="true">✦</span>
+          </div>
+          <div class="leading-tight">
+            <div class="brand-title text-base md:text-lg text-slate-900">Sweet + Pixel Party Magic</div>
+            <div class="text-xs text-slate-600">Treats you can taste • Tech you can share</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2 text-sm">
+          <a class="px-3 py-2 rounded-xl hover:bg-white/60" href="#party-magic">What we do</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-white/60" href="#builder">Build a bundle</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-white/60" href="#gallery">Gallery</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-white/60" href="#faq">FAQ</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-white/60" href="#contact">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="openBuilder" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-slate-900 text-white px-4 py-2 text-sm shadow-sm hover:bg-slate-800">
+            <span aria-hidden="true">✨</span>
+            Build a bundle
+          </button>
+          <button id="menuBtn" class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/60" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+              <path fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="hidden mt-2 glass rounded-2xl px-3 py-2 md:hidden">
+        <div class="grid gap-1 text-sm">
+          <a class="px-3 py-2 rounded-xl hover:bg-white/60" href="#party-magic">What we do</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-white/60" href="#builder">Build a bundle</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-white/60" href="#gallery">Gallery</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-white/60" href="#faq">FAQ</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-white/60" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="pt-16 pb-10 md:pt-20 md:pb-14">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 border border-white/60 shadow-sm text-xs text-slate-700">
+              <span class="h-2 w-2 rounded-full bg-gradient-to-r from-amber-400 via-pink-500 to-indigo-500" aria-hidden="true"></span>
+              Two sisters • one magical party team
+            </div>
+
+            <h1 class="mt-4 brand-title text-slate-900 text-4xl md:text-5xl leading-tight">
+              Balanced Treats <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-pink-500 to-indigo-500">+ Tech Magic</span>
+            </h1>
+            <p class="mt-4 text-slate-700 text-lg max-w-xl">
+              One of us bakes homemade sweets. The other builds digital party magic—invites, QR codes, mini-sites, and more.
+              Mix both for a celebration that feels effortless and unforgettable.
+            </p>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <a href="#builder" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm shadow-sm hover:bg-slate-800">
+                <span aria-hidden="true">🧁</span>
+                Build your bundle
+              </a>
+              <a href="#party-magic" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/75 border border-white/60 px-5 py-3 text-sm shadow-sm hover:bg-white">
+                <span aria-hidden="true">📱</span>
+                See what’s included
+              </a>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-700">
+              <span class="px-3 py-1.5 rounded-full bg-white/70 border border-white/60">Homemade + theme-matched</span>
+              <span class="px-3 py-1.5 rounded-full bg-white/70 border border-white/60">Digital invites + QR codes</span>
+              <span class="px-3 py-1.5 rounded-full bg-white/70 border border-white/60">Mini party website demo below</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="glass rounded-3xl p-5 md:p-6">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm text-slate-600">Today’s magic preview</div>
+                  <div class="brand-title text-xl text-slate-900">Invitation + QR</div>
+                </div>
+                <div class="text-xs text-slate-600">Try it in the <span class="kbd">Bundle Builder</span></div>
+              </div>
+
+              <div class="mt-4 grid sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-white/75 border border-white/60 p-4">
+                  <div class="text-xs text-slate-600">Invite card</div>
+                  <div class="mt-2 rounded-2xl border border-slate-200 bg-gradient-to-br from-amber-100 via-pink-100 to-indigo-100 p-4">
+                    <div class="brand-title text-lg text-slate-900">You’re invited!</div>
+                    <div class="mt-1 text-sm text-slate-700">Birthday Celebration</div>
+                    <div class="mt-2 text-xs text-slate-600">Tap below to RSVP + details</div>
+                    <div class="mt-3 inline-flex items-center gap-2 rounded-xl bg-slate-900 text-white px-3 py-2 text-xs">Open party page</div>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white/75 border border-white/60 p-4">
+                  <div class="text-xs text-slate-600">QR code</div>
+                  <div class="mt-2 rounded-2xl border border-slate-200 bg-white grid place-items-center p-4">
+                    <div class="h-28 w-28 rounded-xl bg-slate-100 grid place-items-center text-slate-500 text-xs">Generated in demo</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 text-xs text-slate-600">
+                Tip: Generate a share link + QR, then open it on your phone.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BALANCED TREATS + TECH MAGIC (User-provided section, integrated + responsive) -->
+    <section class="section" id="party-magic">
+      <h2 class="section-title">Party Magic, Made by Two Sisters ✨</h2>
+      <div class="section-underline"></div>
+
+      <p class="mt-8 text-center max-w-[760px] mx-auto text-[1.05rem] text-slate-700">
+        One of us bakes the magic you can taste.<br>
+        The other brings the magic you can share.<br>
+        Together, we help create unforgettable birthdays, school events, and celebrations.
+      </p>
+
+      <div class="mx-auto max-w-5xl mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- TREATS SIDE -->
+        <div class="pricing-card" style="border-color:#ffd977;">
+          <h3 class="brand-title" style="color:#c2833c; font-size:1.4rem;">
+            🍰 Sweet Treats for Every Celebration
+          </h3>
+          <div class="mt-3 grid gap-1 text-slate-700">
+            <p>• Dipped Oreos, pretzels &amp; strawberries</p>
+            <p>• Cupcakes, Rice Krispies, brownies &amp; more</p>
+            <p>• Custom colors &amp; themes</p>
+            <p>• Regular or chocolate flan</p>
+            <p>• Always homemade with love</p>
+          </div>
+          <div class="mt-4 text-xs text-slate-600">Perfect for dessert tables, party favors, and classroom treats.</div>
+        </div>
+
+        <!-- TECH SIDE -->
+        <div class="pricing-card" style="border-color:#bda6ff;">
+          <h3 class="brand-title" style="color:#7d55cc; font-size:1.4rem;">
+            📱 Magical Party Tech Add-Ons
+          </h3>
+          <div class="mt-3 grid gap-1 text-slate-700">
+            <p>• Digital birthday invitations (cute or animated)</p>
+            <p>• Custom QR codes (birthday numbers, themes, photos)</p>
+            <p>• Mini party website (RSVP, details, map, photos)</p>
+            <p>• AI princess or superhero greetings</p>
+            <p>• Digital thank-you cards after the event</p>
+          </div>
+          <div class="mt-4 text-xs text-slate-600">Great for busy parents who want everything in one link.</div>
+        </div>
+      </div>
+
+      <p class="mt-9 text-center text-[1.03rem] text-slate-700 max-w-3xl mx-auto">
+        Choose treats, add tech, or mix both for the full magical experience.<br>
+        We make parties easier — and a little more enchanting.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+        <a class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm shadow-sm hover:bg-slate-800" href="#builder">
+          <span aria-hidden="true">🪄</span>
+          Try the Bundle Builder
+        </a>
+        <a class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/75 border border-white/60 px-5 py-3 text-sm shadow-sm hover:bg-white" href="#contact">
+          <span aria-hidden="true">💌</span>
+          Request a quote
+        </a>
+      </div>
+    </section>
+
+    <!-- Bundle Builder (interactive demo) -->
+    <section id="builder" class="section">
+      <h2 class="section-title">Build Your Magic Bundle</h2>
+      <div class="section-underline"></div>
+
+      <div class="mt-10 mx-auto max-w-6xl px-0">
+        <div class="grid lg:grid-cols-2 gap-6 items-start">
+          <!-- Controls -->
+          <div class="glass rounded-3xl p-5 md:p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="brand-title text-xl text-slate-900">Quick quote + shareable demo</div>
+                <p class="mt-1 text-sm text-slate-600">Pick options and generate a QR link you can send to guests.</p>
+              </div>
+              <div class="text-xs text-slate-600">Demo only</div>
+            </div>
+
+            <div class="mt-5 grid gap-4">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="grid gap-1">
+                  <span class="text-xs text-slate-600">Event name</span>
+                  <input id="eventName" class="w-full rounded-2xl bg-white/80 border border-slate-200 px-4 py-3 text-sm" placeholder="Sofia’s 7th Birthday" />
+                </label>
+                <label class="grid gap-1">
+                  <span class="text-xs text-slate-600">Event date</span>
+                  <input id="eventDate" type="date" class="w-full rounded-2xl bg-white/80 border border-slate-200 px-4 py-3 text-sm" />
+                </label>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="grid gap-1">
+                  <span class="text-xs text-slate-600">Theme color</span>
+                  <div class="flex items-center gap-3">
+                    <input id="themeColor" type="color" class="h-12 w-14 rounded-xl border border-slate-200 bg-white/80" value="#ff8bd4" aria-label="Theme color" />
+                    <input id="themeColorText" class="flex-1 rounded-2xl bg-white/80 border border-slate-200 px-4 py-3 text-sm" value="#ff8bd4" aria-label="Theme color hex" />
+                  </div>
+                </label>
+                <label class="grid gap-1">
+                  <span class="text-xs text-slate-600">Guests (estimate)</span>
+                  <div class="flex items-center gap-3">
+                    <input id="guestCount" type="range" min="10" max="120" step="5" value="30" class="w-full" />
+                    <div class="min-w-12 text-right text-sm text-slate-700"><span id="guestCountOut">30</span></div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">Treats</div>
+                  <div class="mt-2 grid gap-2" id="treatsList"></div>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">Tech add-ons</div>
+                  <div class="mt-2 grid gap-2" id="techList"></div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-white/70 border border-white/60 p-4">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <div class="text-xs text-slate-600">Estimated range</div>
+                    <div class="mt-1 text-2xl font-semibold text-slate-900"><span id="estimate">$—</span></div>
+                    <div class="mt-1 text-xs text-slate-600">Final quote depends on quantity, theme complexity, and delivery/pickup.</div>
+                  </div>
+                  <div class="text-xs text-slate-600">
+                    Includes a built-in demo link + QR<br>
+                    (no signup, just for preview)
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button id="generateLink" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm shadow-sm hover:bg-slate-800">
+                  <span aria-hidden="true">🔗</span>
+                  Generate share link + QR
+                </button>
+                <button id="openMiniSite" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/75 border border-white/60 px-5 py-3 text-sm shadow-sm hover:bg-white">
+                  <span aria-hidden="true">🗺️</span>
+                  Open mini party site
+                </button>
+                <button id="copyLink" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/75 border border-white/60 px-5 py-3 text-sm shadow-sm hover:bg-white" disabled>
+                  <span aria-hidden="true">📋</span>
+                  Copy link
+                </button>
+              </div>
+
+              <div class="text-xs text-slate-600">
+                Pro tip: After generating, open the link on your phone or scan the QR.
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview -->
+          <div class="glass rounded-3xl p-5 md:p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="brand-title text-xl text-slate-900">Live Preview</div>
+                <p class="mt-1 text-sm text-slate-600">Your invite &amp; QR code update as you pick options.</p>
+              </div>
+              <div class="text-xs text-slate-600">Shareable</div>
+            </div>
+
+            <div class="mt-5 grid lg:grid-cols-5 gap-4">
+              <div class="lg:col-span-3">
+                <div id="inviteCard" class="rounded-3xl border border-slate-200 bg-gradient-to-br from-amber-100 via-pink-100 to-indigo-100 p-5">
+                  <div class="text-xs text-slate-650">Digital invitation</div>
+                  <div class="mt-2 brand-title text-2xl text-slate-900" id="inviteTitle">You’re invited!</div>
+                  <div class="mt-2 text-sm text-slate-800" id="inviteEventName">Your Event Name</div>
+                  <div class="mt-1 text-sm text-slate-700" id="inviteDate">Date: —</div>
+
+                  <div class="mt-4 rounded-2xl bg-white/75 border border-white/60 p-4">
+                    <div class="text-xs text-slate-600">Included in your bundle</div>
+                    <ul id="bundleSummary" class="mt-2 grid gap-1 text-sm text-slate-700"></ul>
+                  </div>
+
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <span id="chipTreats" class="px-3 py-1.5 rounded-full text-xs bg-white/70 border border-white/60">Treats: 0</span>
+                    <span id="chipTech" class="px-3 py-1.5 rounded-full text-xs bg-white/70 border border-white/60">Tech: 0</span>
+                    <span id="chipGuests" class="px-3 py-1.5 rounded-full text-xs bg-white/70 border border-white/60">Guests: 30</span>
+                  </div>
+                </div>
+
+                <div class="mt-4 rounded-2xl bg-white/70 border border-white/60 p-4">
+                  <div class="text-xs text-slate-600">Share link</div>
+                  <div class="mt-2 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                    <input id="shareLink" class="flex-1 rounded-2xl bg-white/80 border border-slate-200 px-4 py-3 text-sm" value="Generate a link to see it here" readonly />
+                    <button id="openLink" class="rounded-2xl bg-slate-900 text-white px-4 py-3 text-sm shadow-sm hover:bg-slate-800" disabled>Open</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-2">
+                <div class="rounded-2xl bg-white/75 border border-white/60 p-4">
+                  <div class="text-xs text-slate-600">QR code</div>
+                  <div class="mt-3 rounded-2xl border border-slate-200 bg-white p-4 grid place-items-center">
+                    <div id="qrWrap" class="grid place-items-center">
+                      <div class="h-40 w-40 rounded-2xl bg-slate-100 grid place-items-center text-xs text-slate-500">Generate to create QR</div>
+                    </div>
+                  </div>
+                  <div class="mt-3 text-xs text-slate-600">
+                    QR opens the mini party site.<br>
+                    (Great for party bags, posters, or welcome signs.)
+                  </div>
+                </div>
+
+                <div class="mt-4 rounded-2xl bg-white/75 border border-white/60 p-4">
+                  <div class="text-xs text-slate-600">What you’ll get</div>
+                  <div class="mt-2 grid gap-2 text-sm text-slate-700">
+                    <div class="flex gap-2"><span aria-hidden="true">✓</span><span>Theme-matched designs</span></div>
+                    <div class="flex gap-2"><span aria-hidden="true">✓</span><span>One link for details + RSVP</span></div>
+                    <div class="flex gap-2"><span aria-hidden="true">✓</span><span>Optional photo gallery area</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section">
+      <h2 class="section-title">A Peek at the Magic</h2>
+      <div class="section-underline"></div>
+
+      <div class="mt-10 mx-auto max-w-6xl px-4">
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="glass rounded-3xl p-5">
+            <div class="rounded-2xl h-40 bg-gradient-to-br from-amber-200 via-rose-200 to-pink-200 border border-white/60 grid place-items-center">
+              <div class="text-3xl" aria-hidden="true">🍓</div>
+            </div>
+            <div class="mt-4 brand-title text-lg text-slate-900">Dipped Strawberry Sets</div>
+            <div class="mt-1 text-sm text-slate-600">Custom drizzle + sprinkles to match your theme.</div>
+          </div>
+
+          <div class="glass rounded-3xl p-5">
+            <div class="rounded-2xl h-40 bg-gradient-to-br from-indigo-200 via-violet-200 to-fuchsia-200 border border-white/60 grid place-items-center">
+              <div class="text-3xl" aria-hidden="true">📨</div>
+            </div>
+            <div class="mt-4 brand-title text-lg text-slate-900">Digital Invite Designs</div>
+            <div class="mt-1 text-sm text-slate-600">Cute, modern, or animated—made to share.</div>
+          </div>
+
+          <div class="glass rounded-3xl p-5">
+            <div class="rounded-2xl h-40 bg-gradient-to-br from-cyan-200 via-emerald-200 to-amber-200 border border-white/60 grid place-items-center">
+              <div class="text-3xl" aria-hidden="true">🔳</div>
+            </div>
+            <div class="mt-4 brand-title text-lg text-slate-900">QR Welcome Signs</div>
+            <div class="mt-1 text-sm text-slate-600">Scan for RSVP, maps, schedule, and photos.</div>
+          </div>
+        </div>
+
+        <div class="mt-6 glass rounded-3xl p-5 md:p-6">
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white/75 border border-white/60 p-4">
+              <div class="text-xs text-slate-600">Step 1</div>
+              <div class="mt-1 font-semibold text-slate-900">Pick a theme</div>
+              <div class="mt-1 text-sm text-slate-600">Colors, characters, school spirit, or a simple vibe.</div>
+            </div>
+            <div class="rounded-2xl bg-white/75 border border-white/60 p-4">
+              <div class="text-xs text-slate-600">Step 2</div>
+              <div class="mt-1 font-semibold text-slate-900">Choose treats + tech</div>
+              <div class="mt-1 text-sm text-slate-600">Go sweet, go digital, or combine both.</div>
+            </div>
+            <div class="rounded-2xl bg-white/75 border border-white/60 p-4">
+              <div class="text-xs text-slate-600">Step 3</div>
+              <div class="mt-1 font-semibold text-slate-900">Celebrate stress‑free</div>
+              <div class="mt-1 text-sm text-slate-600">You focus on the party—we handle the magic.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <h2 class="section-title">FAQ</h2>
+      <div class="section-underline"></div>
+
+      <div class="mt-10 mx-auto max-w-4xl px-4">
+        <div class="grid gap-3">
+          <details class="glass rounded-2xl p-4" open>
+            <summary class="cursor-pointer font-semibold text-slate-900">How far in advance should we book?</summary>
+            <div class="mt-2 text-sm text-slate-700">For weekends, 2–3 weeks is ideal. For smaller school events, 7–10 days is usually enough.</div>
+          </details>
+          <details class="glass rounded-2xl p-4">
+            <summary class="cursor-pointer font-semibold text-slate-900">Can we order only tech or only treats?</summary>
+            <div class="mt-2 text-sm text-slate-700">Yes—pick treats only, tech only, or mix both. The builder above is just a quick demo to visualize options.</div>
+          </details>
+          <details class="glass rounded-2xl p-4">
+            <summary class="cursor-pointer font-semibold text-slate-900">Do you customize themes and colors?</summary>
+            <div class="mt-2 text-sm text-slate-700">Always! Themes can match characters, sports, school colors, elegant neutrals—anything you want.</div>
+          </details>
+          <details class="glass rounded-2xl p-4">
+            <summary class="cursor-pointer font-semibold text-slate-900">What’s the “mini party website”?</summary>
+            <div class="mt-2 text-sm text-slate-700">A single shareable page for guests: RSVP buttons, event details, a map link, and optional photo section. (Try the demo in the builder.)</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <h2 class="section-title">Request a Quote</h2>
+      <div class="section-underline"></div>
+
+      <div class="mt-10 mx-auto max-w-6xl px-4">
+        <div class="grid lg:grid-cols-2 gap-6 items-start">
+          <div class="glass rounded-3xl p-5 md:p-6">
+            <div class="brand-title text-xl text-slate-900">Tell us about your celebration</div>
+            <p class="mt-1 text-sm text-slate-600">We’ll respond with options, timing, and a custom quote.</p>
+
+            <form id="quoteForm" class="mt-5 grid gap-3">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="grid gap-1">
+                  <span class="text-xs text-slate-600">Name</span>
+                  <input required name="name" class="rounded-2xl bg-white/80 border border-slate-200 px-4 py-3 text-sm" placeholder="Your name" />
+                </label>
+                <label class="grid gap-1">
+                  <span class="text-xs text-slate-600">Email</span>
+                  <input required type="email" name="email" class="rounded-2xl bg-white/80 border border-slate-200 px-4 py-3 text-sm" placeholder="you@email.com" />
+                </label>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="grid gap-1">
+                  <span class="text-xs text-slate-600">Event date</span>
+                  <input type="date" name="date" class="rounded-2xl bg-white/80 border border-slate-200 px-4 py-3 text-sm" />
+                </label>
+                <label class="grid gap-1">
+                  <span class="text-xs text-slate-600">City (optional)</span>
+                  <input name="city" class="rounded-2xl bg-white/80 border border-slate-200 px-4 py-3 text-sm" placeholder="Your city" />
+                </label>
+              </div>
+
+              <label class="grid gap-1">
+                <span class="text-xs text-slate-600">What do you need?</span>
+                <textarea name="message" class="min-h-28 rounded-2xl bg-white/80 border border-slate-200 px-4 py-3 text-sm" placeholder="Theme, guest count, treats you like, and any tech add-ons..."> </textarea>
+              </label>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm shadow-sm hover:bg-slate-800" type="submit">
+                  <span aria-hidden="true">💌</span>
+                  Send request (opens email)
+                </button>
+                <button id="prefillFromBuilder" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/75 border border-white/60 px-5 py-3 text-sm shadow-sm hover:bg-white">
+                  <span aria-hidden="true">✨</span>
+                  Prefill from builder
+                </button>
+              </div>
+
+              <div class="text-xs text-slate-600">
+                Or message us on Instagram / text—this site is ready to swap in your real contact info.
+              </div>
+            </form>
+          </div>
+
+          <div class="glass rounded-3xl p-5 md:p-6">
+            <div class="brand-title text-xl text-slate-900">What makes us different</div>
+            <div class="mt-4 grid gap-3">
+              <div class="rounded-2xl bg-white/75 border border-white/60 p-4">
+                <div class="font-semibold text-slate-900">Taste + share</div>
+                <div class="mt-1 text-sm text-slate-600">Desserts that look beautiful and tech tools that make planning easy.</div>
+              </div>
+              <div class="rounded-2xl bg-white/75 border border-white/60 p-4">
+                <div class="font-semibold text-slate-900">Everything theme-matched</div>
+                <div class="mt-1 text-sm text-slate-600">We keep your colors and vibe consistent across treats, invites, and QR pages.</div>
+              </div>
+              <div class="rounded-2xl bg-white/75 border border-white/60 p-4">
+                <div class="font-semibold text-slate-900">Less texting, fewer screenshots</div>
+                <div class="mt-1 text-sm text-slate-600">One link holds the details, RSVP, map, and updates.</div>
+              </div>
+            </div>
+
+            <div class="mt-5 rounded-2xl bg-gradient-to-br from-amber-100 via-pink-100 to-indigo-100 border border-white/60 p-5">
+              <div class="brand-title text-lg text-slate-900">Want this site customized?</div>
+              <div class="mt-1 text-sm text-slate-700">We can tailor wording, colors, and add your real gallery + order form.</div>
+              <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-700">
+                <span class="px-3 py-1.5 rounded-full bg-white/70 border border-white/60">Logo swap</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/70 border border-white/60">Order intake</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/70 border border-white/60">Instagram links</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/70 border border-white/60">Gallery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pb-12">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="glass rounded-3xl px-6 py-5 flex flex-col md:flex-row gap-3 items-start md:items-center justify-between">
+          <div>
+            <div class="brand-title text-slate-900">Sweet + Pixel Party Magic</div>
+            <div class="text-xs text-slate-600">Made with love (and a little code).</div>
+          </div>
+          <div class="text-xs text-slate-600">
+            Tip: Press <span class="kbd">Esc</span> to close the mini party site modal.
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal: Mini Party Website -->
+  <div id="modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Mini party site">
+    <div class="absolute inset-0 bg-slate-900/50"></div>
+    <div class="absolute inset-0 grid place-items-center p-4">
+      <div class="w-full max-w-2xl rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+          <div>
+            <div class="text-xs text-slate-600">Mini party website</div>
+            <div class="brand-title text-lg text-slate-900" id="miniTitle">You’re invited!</div>
+          </div>
+          <button id="closeModal" class="h-10 w-10 rounded-xl hover:bg-slate-100 grid place-items-center" aria-label="Close">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+              <path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-5 md:p-6">
+          <div id="miniHero" class="rounded-3xl p-5 border border-slate-200 bg-gradient-to-br from-amber-100 via-pink-100 to-indigo-100">
+            <div class="brand-title text-2xl text-slate-900" id="miniEvent">Event name</div>
+            <div class="mt-1 text-sm text-slate-700" id="miniDate">Date: —</div>
+            <div class="mt-2 text-sm text-slate-700" id="miniGuests">Guest list estimate: —</div>
+            <div class="mt-3 flex flex-wrap gap-2" id="miniBadges"></div>
+          </div>
+
+          <div class="mt-4 grid md:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-slate-200 p-4">
+              <div class="text-xs text-slate-600">Location</div>
+              <div class="mt-1 font-semibold text-slate-900">Your event location</div>
+              <div class="mt-1 text-sm text-slate-600">(Add the real address in your final version.)</div>
+              <a id="mapLink" href="https://maps.google.com" target="_blank" class="mt-3 inline-flex items-center gap-2 text-sm text-indigo-700 hover:underline">
+                <span aria-hidden="true">📍</span>
+                Open map
+              </a>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-4">
+              <div class="text-xs text-slate-600">RSVP</div>
+              <div class="mt-1 text-sm text-slate-700">Choose one (stored on this device for the demo).</div>
+              <div class="mt-3 flex gap-2">
+                <button id="rsvpYes" class="flex-1 rounded-2xl px-4 py-3 text-sm border border-slate-200 hover:bg-slate-50">✅ Yes</button>
+                <button id="rsvpNo" class="flex-1 rounded-2xl px-4 py-3 text-sm border border-slate-200 hover:bg-slate-50">❌ No</button>
+              </div>
+              <div class="mt-3 text-xs text-slate-600">Status: <span id="rsvpStatus">Not set</span></div>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-2xl border border-slate-200 p-4">
+            <div class="text-xs text-slate-600">After the event</div>
+            <div class="mt-2 text-sm text-slate-700">We can add a photo section and a digital thank you card link—so guests can relive the magic.</div>
+          </div>
+
+          <div class="mt-5 flex flex-col sm:flex-row gap-3">
+            <button id="modalCopy" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm shadow-sm hover:bg-slate-800">
+              <span aria-hidden="true">📋</span>
+              Copy this page link
+            </button>
+            <button id="modalClose2" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white border border-slate-200 px-5 py-3 text-sm hover:bg-slate-50">
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">
+    <div class="glass rounded-2xl px-4 py-3 text-sm text-slate-800">Copied!</div>
+  </div>
+
+  <script>
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    const state = {
+      treats: [],
+      tech: [],
+      eventName: "",
+      eventDate: "",
+      themeColor: "#ff8bd4",
+      guestCount: 30,
+      shareUrl: ""
+    };
+
+    const TREATS = [
+      { id: "oreos", label: "Dipped Oreos", price: 22 },
+      { id: "pretzels", label: "Dipped Pretzels", price: 18 },
+      { id: "strawberries", label: "Dipped Strawberries", price: 26 },
+      { id: "cupcakes", label: "Cupcakes", price: 28 },
+      { id: "krispies", label: "Rice Krispies", price: 24 },
+      { id: "brownies", label: "Brownies", price: 20 },
+      { id: "flan", label: "Flan (regular or chocolate)", price: 34 },
+    ];
+
+    const TECH = [
+      { id: "invite", label: "Digital invitation", price: 15 },
+      { id: "qr", label: "Custom QR code", price: 10 },
+      { id: "minisite", label: "Mini party website", price: 25 },
+      { id: "ai", label: "AI character greeting", price: 18 },
+      { id: "thanks", label: "Digital thank-you card", price: 12 },
+    ];
+
+    function formatDate(value){
+      if (!value) return "—";
+      try {
+        const d = new Date(value + "T00:00:00");
+        const fmt = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        return fmt.format(d);
+      } catch { return value; }
+    }
+
+    function b64EncodeUnicode(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function b64DecodeUnicode(b64) {
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function clampHexColor(v){
+      const s = (v || "").trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toLowerCase();
+      return "#ff8bd4";
+    }
+
+    function showToast(msg="Copied!"){
+      const t = $("#toast");
+      t.querySelector('div').textContent = msg;
+      t.classList.add('show');
+      window.clearTimeout(showToast._t);
+      showToast._t = window.setTimeout(() => t.classList.remove('show'), 1500);
+    }
+
+    function renderOptions(listEl, options, kind){
+      listEl.innerHTML = "";
+      options.forEach(opt => {
+        const id = `${kind}-${opt.id}`;
+        const row = document.createElement('label');
+        row.className = "flex items-center justify-between gap-3 rounded-2xl bg-white/75 border border-white/60 px-4 py-3 text-sm";
+        row.innerHTML = `
+          <span class="flex items-center gap-3">
+            <input type="checkbox" id="${id}" class="h-4 w-4" />
+            <span class="text-slate-800">${opt.label}</span>
+          </span>
+          <span class="text-xs text-slate-600">+$${opt.price}</span>
+        `;
+        listEl.appendChild(row);
+        row.querySelector('input').addEventListener('change', () => {
+          const arr = kind === 'treat' ? state.treats : state.tech;
+          const exists = arr.includes(opt.id);
+          if (row.querySelector('input').checked && !exists) arr.push(opt.id);
+          if (!row.querySelector('input').checked && exists) arr.splice(arr.indexOf(opt.id), 1);
+          update();
+        });
+      });
+    }
+
+    function selectionLabels(ids, source){
+      return ids.map(id => source.find(o => o.id === id)?.label).filter(Boolean);
+    }
+
+    function priceFor(ids, source){
+      return ids.reduce((sum, id) => sum + (source.find(o => o.id === id)?.price || 0), 0);
+    }
+
+    function estimateRange(){
+      // A playful estimator: base per guest + selected add-ons.
+      const base = Math.max(30, Math.round(state.guestCount * 1.15));
+      const addOns = priceFor(state.treats, TREATS) + priceFor(state.tech, TECH);
+      const low = Math.round((base + addOns) * 0.95);
+      const high = Math.round((base + addOns) * 1.25);
+      return { low, high };
+    }
+
+    function buildData(){
+      return {
+        v: 1,
+        eventName: state.eventName || "Birthday Celebration",
+        eventDate: state.eventDate || "",
+        themeColor: state.themeColor,
+        guestCount: state.guestCount,
+        treats: state.treats,
+        tech: state.tech,
+        createdAt: Date.now(),
+      };
+    }
+
+    function buildShareUrl(data){
+      const encoded = b64EncodeUnicode(JSON.stringify(data));
+      const base = `${location.origin}${location.pathname}`;
+      return `${base}#invite=${encodeURIComponent(encoded)}`;
+    }
+
+    function updateInviteCardTheme(){
+      const c = state.themeColor;
+      const card = $("#inviteCard");
+      // Use theme color as subtle accent.
+      card.style.borderColor = "rgba(148,163,184,.6)";
+      card.style.background = `linear-gradient(135deg, rgba(255,217,119,.55), ${c}33, rgba(189,166,255,.40))`;
+    }
+
+    function update(){
+      state.eventName = $("#eventName").value.trim();
+      state.eventDate = $("#eventDate").value;
+      state.guestCount = Number($("#guestCount").value);
+      state.themeColor = clampHexColor($("#themeColorText").value);
+
+      $("#themeColor").value = state.themeColor;
+      $("#themeColorText").value = state.themeColor;
+      $("#guestCountOut").textContent = state.guestCount;
+
+      $("#inviteEventName").textContent = state.eventName || "Your Event Name";
+      $("#inviteDate").textContent = `Date: ${formatDate(state.eventDate)}`;
+
+      const treatLabels = selectionLabels(state.treats, TREATS);
+      const techLabels = selectionLabels(state.tech, TECH);
+
+      $("#chipTreats").textContent = `Treats: ${treatLabels.length}`;
+      $("#chipTech").textContent = `Tech: ${techLabels.length}`;
+      $("#chipGuests").textContent = `Guests: ${state.guestCount}`;
+
+      const summary = $("#bundleSummary");
+      summary.innerHTML = "";
+      const items = [
+        ...(treatLabels.length ? treatLabels.map(l => ({ label: l, type: 'treat'})) : [{ label: "No treats selected (add some!)", type: 'empty'}]),
+        ...(techLabels.length ? techLabels.map(l => ({ label: l, type: 'tech'})) : [{ label: "No tech selected (try a QR!)", type: 'empty'}]),
+      ];
+
+      items.slice(0, 7).forEach(it => {
+        const li = document.createElement('li');
+        li.className = "flex items-start gap-2";
+        const dot = document.createElement('span');
+        dot.className = "mt-2 h-1.5 w-1.5 rounded-full";
+        dot.style.background = it.type === 'treat' ? "#f59e0b" : it.type === 'tech' ? "#8b5cf6" : "#94a3b8";
+        const text = document.createElement('span');
+        text.textContent = it.label;
+        li.append(dot, text);
+        summary.appendChild(li);
+      });
+
+      const { low, high } = estimateRange();
+      $("#estimate").textContent = `$${low}–$${high}`;
+
+      updateInviteCardTheme();
+
+      // Keep share URL validity when settings change.
+      if (state.shareUrl) {
+        // Do not auto-regenerate; user intentionally generated.
+        // But show nudge that link may be outdated.
+        $("#shareLink").classList.toggle('border-amber-300', true);
+      }
+    }
+
+    function clearQr(){
+      const wrap = $("#qrWrap");
+      wrap.innerHTML = "";
+      const placeholder = document.createElement('div');
+      placeholder.className = "h-40 w-40 rounded-2xl bg-slate-100 grid place-items-center text-xs text-slate-500";
+      placeholder.textContent = "Generate to create QR";
+      wrap.appendChild(placeholder);
+    }
+
+    function renderQr(url){
+      const wrap = $("#qrWrap");
+      wrap.innerHTML = "";
+      const q = document.createElement('div');
+      wrap.appendChild(q);
+      // eslint-disable-next-line no-undef
+      new QRCode(q, {
+        text: url,
+        width: 160,
+        height: 160,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function setShareUrl(url){
+      state.shareUrl = url;
+      $("#shareLink").value = url;
+      $("#copyLink").disabled = !url;
+      $("#openLink").disabled = !url;
+      $("#shareLink").classList.remove('border-amber-300');
+    }
+
+    function openModalWithData(data, url){
+      const modal = $("#modal");
+      const title = data.eventName || "You’re invited!";
+      $("#miniTitle").textContent = "Mini party website";
+      $("#miniEvent").textContent = title;
+      $("#miniDate").textContent = `Date: ${formatDate(data.eventDate)}`;
+      $("#miniGuests").textContent = `Guest list estimate: ${data.guestCount || '—'}`;
+
+      const badges = $("#miniBadges");
+      badges.innerHTML = "";
+      const treatLabels = selectionLabels(data.treats || [], TREATS);
+      const techLabels = selectionLabels(data.tech || [], TECH);
+
+      const makeBadge = (text, bg) => {
+        const s = document.createElement('span');
+        s.className = "px-3 py-1.5 rounded-full text-xs border border-white/60";
+        s.style.background = bg;
+        s.textContent = text;
+        return s;
+      };
+
+      badges.append(
+        makeBadge(`Treats: ${treatLabels.length}`, "rgba(255,255,255,.75)"),
+        makeBadge(`Tech: ${techLabels.length}`, "rgba(255,255,255,.75)"),
+        makeBadge(`Theme: ${data.themeColor || '#ff8bd4'}`, "rgba(255,255,255,.75)")
+      );
+
+      const hero = $("#miniHero");
+      const c = clampHexColor(data.themeColor);
+      hero.style.background = `linear-gradient(135deg, rgba(255,217,119,.55), ${c}33, rgba(189,166,255,.40))`;
+
+      const key = `rsvp:${url || 'demo'}:${b64EncodeUnicode(JSON.stringify({n: title, d: data.eventDate||''})).slice(0,16)}`;
+      const existing = localStorage.getItem(key);
+      $("#rsvpStatus").textContent = existing || "Not set";
+
+      function setRsvp(val){
+        localStorage.setItem(key, val);
+        $("#rsvpStatus").textContent = val;
+        showToast("RSVP saved (demo)");
+      }
+      $("#rsvpYes").onclick = () => setRsvp("Yes");
+      $("#rsvpNo").onclick = () => setRsvp("No");
+
+      $("#modalCopy").onclick = async () => {
+        const link = url || state.shareUrl || location.href;
+        try {
+          await navigator.clipboard.writeText(link);
+          showToast("Link copied");
+        } catch {
+          showToast("Copy not supported");
+        }
+      };
+
+      modal.classList.remove('hidden');
+      // Focus close button for accessibility
+      setTimeout(() => $("#closeModal").focus(), 0);
+    }
+
+    function closeModal(){
+      $("#modal").classList.add('hidden');
+    }
+
+    function parseInviteFromHash(){
+      const m = location.hash.match(/invite=([^&]+)/);
+      if (!m) return null;
+      try {
+        const b64 = decodeURIComponent(m[1]);
+        const json = b64DecodeUnicode(b64);
+        return JSON.parse(json);
+      } catch {
+        return null;
+      }
+    }
+
+    // Wire up UI
+    function init(){
+      // Mobile menu
+      $("#menuBtn").addEventListener('click', () => {
+        $("#mobileMenu").classList.toggle('hidden');
+      });
+      $$("#mobileMenu a").forEach(a => a.addEventListener('click', () => $("#mobileMenu").classList.add('hidden')));
+
+      // Builder controls
+      renderOptions($("#treatsList"), TREATS, 'treat');
+      renderOptions($("#techList"), TECH, 'tech');
+
+      $("#eventName").addEventListener('input', update);
+      $("#eventDate").addEventListener('input', update);
+      $("#guestCount").addEventListener('input', update);
+      $("#themeColor").addEventListener('input', (e) => {
+        $("#themeColorText").value = e.target.value;
+        update();
+      });
+      $("#themeColorText").addEventListener('input', (e) => {
+        $("#themeColor").value = clampHexColor(e.target.value);
+        update();
+      });
+
+      $("#openBuilder").addEventListener('click', () => location.hash = "#builder");
+
+      $("#generateLink").addEventListener('click', () => {
+        const data = buildData();
+        const url = buildShareUrl(data);
+        setShareUrl(url);
+        renderQr(url);
+        showToast("Link + QR generated");
+      });
+
+      $("#copyLink").addEventListener('click', async () => {
+        if (!state.shareUrl) return;
+        try {
+          await navigator.clipboard.writeText(state.shareUrl);
+          showToast("Link copied");
+        } catch {
+          showToast("Copy not supported");
+        }
+      });
+
+      $("#openLink").addEventListener('click', () => {
+        if (!state.shareUrl) return;
+        window.open(state.shareUrl, "_blank", "noopener,noreferrer");
+      });
+
+      $("#openMiniSite").addEventListener('click', () => {
+        const data = buildData();
+        const url = state.shareUrl || buildShareUrl(data);
+        openModalWithData(data, url);
+      });
+
+      // Modal close handlers
+      $("#closeModal").addEventListener('click', closeModal);
+      $("#modalClose2").addEventListener('click', closeModal);
+      $("#modal").addEventListener('click', (e) => {
+        if (e.target === $("#modal").querySelector('.absolute.inset-0.bg-slate-900/50')) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // Contact form
+      $("#prefillFromBuilder").addEventListener('click', () => {
+        const treatLabels = selectionLabels(state.treats, TREATS);
+        const techLabels = selectionLabels(state.tech, TECH);
+        const { low, high } = estimateRange();
+        const msg = [
+          `Event name: ${state.eventName || ''}`,
+          `Date: ${formatDate(state.eventDate)}`,
+          `Guests: ${state.guestCount}`,
+          `Theme color: ${state.themeColor}`,
+          `Treats: ${treatLabels.join(', ') || '—'}`,
+          `Tech: ${techLabels.join(', ') || '—'}`,
+          `Estimated range (demo): $${low}–$${high}`,
+          state.shareUrl ? `Demo link: ${state.shareUrl}` : ''
+        ].filter(Boolean).join("\n");
+
+        const ta = $("#quoteForm textarea[name=message]");
+        ta.value = (ta.value || '').trim() ? (ta.value.trim() + "\n\n" + msg) : msg;
+        showToast("Prefilled message");
+        location.hash = "#contact";
+      });
+
+      $("#quoteForm").addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const data = new FormData(form);
+        const name = (data.get('name')||'').toString().trim();
+        const email = (data.get('email')||'').toString().trim();
+        const date = (data.get('date')||'').toString();
+        const city = (data.get('city')||'').toString().trim();
+        const message = (data.get('message')||'').toString().trim();
+
+        const subject = `Party Magic Quote Request — ${name}${date ? ' ('+date+')' : ''}`;
+        const body = [
+          `Name: ${name}`,
+          `Email: ${email}`,
+          city ? `City: ${city}` : '',
+          date ? `Event date: ${date}` : '',
+          "",
+          message,
+        ].filter(Boolean).join("\n");
+
+        // Replace with your real email
+        const to = "hello@example.com";
+        const url = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = url;
+      });
+
+      // If landing via invite hash, open mini site automatically.
+      const fromHash = parseInviteFromHash();
+      if (fromHash) {
+        const url = `${location.origin}${location.pathname}${location.hash}`;
+        // Ensure builder state is consistent-ish
+        try {
+          state.eventName = fromHash.eventName || '';
+          state.eventDate = fromHash.eventDate || '';
+          state.themeColor = clampHexColor(fromHash.themeColor);
+          state.guestCount = Number(fromHash.guestCount || 30);
+          state.treats = Array.isArray(fromHash.treats) ? fromHash.treats : [];
+          state.tech = Array.isArray(fromHash.tech) ? fromHash.tech : [];
+
+          $("#eventName").value = state.eventName;
+          $("#eventDate").value = state.eventDate;
+          $("#guestCount").value = String(state.guestCount);
+          $("#themeColor").value = state.themeColor;
+          $("#themeColorText").value = state.themeColor;
+
+          // checkboxes
+          TREATS.forEach(opt => {
+            const el = $("#treat-"+opt.id);
+            if (el) el.checked = state.treats.includes(opt.id);
+          });
+          TECH.forEach(opt => {
+            const el = $("#tech-"+opt.id);
+            if (el) el.checked = state.tech.includes(opt.id);
+          });
+
+          update();
+          setShareUrl(url);
+          renderQr(url);
+          openModalWithData(fromHash, url);
+        } catch {
+          // ignore
+        }
+      } else {
+        clearQr();
+        // friendly defaults
+        $("#eventName").value = "Birthday Celebration";
+        update();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
